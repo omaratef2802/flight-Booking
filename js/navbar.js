@@ -25,7 +25,7 @@ try {
       localStorage.removeItem("currentUser");
       location.reload();
     } else {
-      window.location.href = "../html/login.html";
+      window.location.href = `login.html?returnUrl=${encodeURIComponent(window.location.href)}`;
     }
   });
 } catch (err) {

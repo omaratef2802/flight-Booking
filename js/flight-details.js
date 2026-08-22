@@ -1,6 +1,6 @@
 // from params
-let params=new URLSearchParams(location.search)
-let idFlight= Number(params.get("id")) 
+let params = new URLSearchParams(location.search);
+let idFlight = Number(params.get("id"));
 
 let company_name = document.querySelector(".company-name");
 let flight_detailes = document.querySelector(".flight-detailes");

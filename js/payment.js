@@ -17,7 +17,7 @@ let selectedPaymentMethod = null;
   // Check if the user is logged in
   if (!userId) {
     alert("Please login first.");
-    window.location.href = "login.html";
+    window.location.href = `login.html?returnUrl=${encodeURIComponent(window.location.href)}`;
   }
 
   // Get the flight ID from the URL

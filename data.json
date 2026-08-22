@@ -29,6 +29,46 @@
       "phone": "01064068143",
       "nationality": "Egyptian",
       "id": "w0V6480G-0o"
+    },
+    {
+      "_id": "45",
+      "firstName": "omar",
+      "lastName": "atef",
+      "email": "omaratef28279@gmail.com",
+      "password": "Omaratef28",
+      "phone": "01064068143",
+      "nationality": "Egyptian",
+      "id": "oWdFOprxk5E"
+    },
+    {
+      "_id": "10",
+      "firstName": "omar",
+      "lastName": "atef",
+      "email": "omaratef282710@gmail.com",
+      "password": "Omaratef28",
+      "phone": "01064068143",
+      "nationality": "Egyptian",
+      "id": "bavCa6jMDvA"
+    },
+    {
+      "_id": "100",
+      "firstName": "omar",
+      "lastName": "atef",
+      "email": "omaratefa2827@gmail.com",
+      "password": "Omaratef2827",
+      "phone": "01064068143",
+      "nationality": "Egyptian",
+      "id": "-naiDW7o7aU"
+    },
+    {
+      "_id": "321",
+      "firstName": "omar",
+      "lastName": "atef",
+      "email": "omaratef2827x@gmail.com",
+      "password": "Omaratef2827x",
+      "phone": "01064068143",
+      "nationality": "Egyptian",
+      "id": "LYcR3oMjZ20"
     }
   ],
   "airlines": [
@@ -673,30 +713,58 @@
   "offers": [
     {
       "id": "1",
-      "image": "/images/offers/Paris-Tower.png",
+      "image": "/images/offers/paris.png",
       "title": "Summer Escape",
-      "description": "Save up to 20% on selected international flights.",
+      "description": "Beat the heat with curated fares. Limited availability — book before they go.",
       "discountPercent": 20,
       "code": "SUMMER20",
-      "validUntil": "2026-09-30",
+      "validUntil": "30-8-2026",
       "destinationIds": [
         1,
         2,
         3
+      ],
+      "flightIds": [
+        6,
+        24,
+        30,
+        5
       ]
     },
     {
       "id": "2",
-      "image": "/images/offers/Paris-Tower.png",
+      "image": "/images/offers/kamel.png",
       "title": "Early Bird",
       "description": "Book early and get special fares on selected routes.",
       "discountPercent": 15,
       "code": "EARLY15",
-      "validUntil": "2026-10-31",
+      "validUntil": "10-9-2026",
       "destinationIds": [
         4,
         5,
         6
+      ],
+      "flightIds": [
+        1,
+        16,
+        39
+      ]
+    },
+    {
+      "id": "3",
+      "image": "/images/offers/tower.png",
+      "title": "Weekend Getaway",
+      "description": "Make the most of your weekend with special fares on short-haul routes.",
+      "discountPercent": 70,
+      "code": "WEEKGT",
+      "validUntil": "25-09-2026",
+      "destinationIds": [
+        7,
+        9
+      ],
+      "flightIds": [
+        1,
+        3
       ]
     }
   ],
@@ -12240,6 +12308,102 @@
       "bookingDate": "22/08/2026",
       "status": "confirmed",
       "id": "0nvBc3McUxg"
+    },
+    {
+      "userId": "23",
+      "flightId": 1,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratef2827@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "lw2c0oP7_2Q"
+    },
+    {
+      "userId": "23",
+      "flightId": 18,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratef2827@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "8QrK81ZfhsQ"
+    },
+    {
+      "userId": "100",
+      "flightId": 3,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratef2827@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "Gk0b1UMEOG4"
+    },
+    {
+      "userId": "100",
+      "flightId": 71,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratefa2827@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "oAVcPgrp164"
+    },
+    {
+      "userId": "100",
+      "flightId": 18,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratefa2827@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "CL_AupqST9I"
+    },
+    {
+      "userId": "321",
+      "flightId": 5,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "omar",
+        "lastName": "atef",
+        "email": "omaratef2827x@gmail.com",
+        "phone": "01064068143",
+        "nationality": "Egyptian"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "22/08/2026",
+      "status": "confirmed",
+      "id": "Yds8Xe6ENQs"
     }
   ],
   "about": {

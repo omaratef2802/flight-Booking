@@ -40,6 +40,7 @@ function updateBubble() {
 // ====================
 
 const flightSearch = JSON.parse(localStorage.getItem("flight_search"));
+
 if (flightSearch?.to) {
   destination.textContent = flightSearch.to;
 }
@@ -55,12 +56,18 @@ if (flightSearch?.to) {
   // Search Flights
   // ====================
 
-  if (flightSearch?.from && flightSearch?.to) {
-    allFlights = flights.filter(
-      (flight) =>
-        flight.from.city.toLowerCase() === flightSearch.from.toLowerCase() &&
-        flight.to.city.toLowerCase() === flightSearch.to.toLowerCase(),
-    );
+  if (flightSearch?.from || flightSearch?.to) {
+    allFlights = flights.filter((flight) => {
+      const matchFrom =
+        !flightSearch.from ||
+        flight.from.city.toLowerCase() === flightSearch.from.toLowerCase();
+
+      const matchTo =
+        !flightSearch.to ||
+        flight.to.city.toLowerCase() === flightSearch.to.toLowerCase();
+
+      return matchFrom && matchTo;
+    });
   } else {
     allFlights = flights;
   }
@@ -83,7 +90,9 @@ if (flightSearch?.to) {
   // ====================
 
   airlinesSelector.addEventListener("change", applyFilters);
+
   priceRange.addEventListener("input", applyFilters);
+
   sortSelector.addEventListener("change", applyFilters);
 
   document.querySelectorAll(".form-check-input").forEach((stop) => {
@@ -208,6 +217,7 @@ if (flightSearch?.to) {
           class="down d-flex gap-2 justify-content-between align-items-center mt-3">
 
           <div class="d1">
+
             <div class="start">
               ${flight.departureTime}
             </div>
@@ -215,6 +225,7 @@ if (flightSearch?.to) {
             <div class="from">
               ${flight.from.city}
             </div>
+
           </div>
 
           <div class="line"></div>
@@ -262,19 +273,24 @@ if (flightSearch?.to) {
 
         </div>
       `;
+
       flightsContainer.appendChild(flightCard);
     });
   }
+
   // ====================
   // View Details
   // ====================
+
   function viewDetails(flightId) {
     window.location.href = `../html/flight-details.html?id=${flightId}`;
   }
+
   window.viewDetails = viewDetails;
   // ====================
   // Initial
   // ====================
+
   updateBubble();
   rangeInput.addEventListener("input", updateBubble);
   applyFilters();

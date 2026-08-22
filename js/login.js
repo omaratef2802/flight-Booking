@@ -69,7 +69,10 @@ loginForm.addEventListener("submit", async function (e) {
         localStorage.setItem("savedAccounts", JSON.stringify(savedAccounts));
       }
       localStorage.setItem("currentUser", JSON.stringify(user));
-      window.location.href = "index.html";
+      const returnUrl = new URLSearchParams(window.location.search).get(
+        "returnUrl",
+      );
+      window.location.href = returnUrl || "../html/index.html";
     } else {
       loginError.textContent = "Invalid email or password.";
     }

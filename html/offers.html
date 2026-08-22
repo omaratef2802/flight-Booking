@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -18,6 +18,9 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
+    <link rel="stylesheet" href="../css/flights.css" />
+    <link rel="stylesheet" href="../css/offers.css" />
+     
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -28,14 +31,12 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="../css/deals.css" />
     <link rel="stylesheet" href="../css/login.css" />
-    <title>Offers</title>
+    <title>Flights</title>
   </head>
-
-  <body>
-    <header>
-      <nav class="navbar navbar-expand-lg">
+<body>
+        <header>
+      <nav class="navbar navbar-expand-md">
         <div class="container">
           <a class="navbar-brand" href="./index.html">
             <img src="../assets/image 15.svg" alt="" />
@@ -53,8 +54,8 @@
           <div class="collapse navbar-collapse" id="navbarMenu">
             <div class="navbar-nav mx-auto">
               <a class="nav-link" href="index.html">Home</a>
-              <a class="nav-link" href="destination.html">Destinations</a>
-              <a class="nav-link" href="deals.html">Offers</a>
+              <a class="nav-link" href="flights.html">Destinations</a>
+              <a class="nav-link" href="offer.html">Offers</a>
               <a class="nav-link" href="profile.html">Profile</a>
               <a class="nav-link" href="contact.html">Contact Us</a>
             </div>
@@ -71,17 +72,22 @@
         </div>
       </nav>
     </header>
-    <div class="container">
-      <div class="hero">
+    
+
+
+
+        <div class="container">
+    <div class="hero">
         <h1>Exclusive Flight Offers</h1>
-        <p>
-          Save big on flights to your favorite destinations. Limited-time deals
-          you don't want to miss.
-        </p>
-      </div>
-      <div class="offers-container row gap-4 p-0"></div>
+        <p>Save big on flights to your favorite destinations. Limited-time deals you don't want to miss.</p>
     </div>
-    <script src="../js/navbar.js"></script>
-    <script type="module" src="../js/deals.js"></script>
-  </body>
+             <div class="offers-container d-flex gap-4 m-4" >
+
+             </div>
+    </div>
+
+    
+        <script src="../js/offers.js"></script>
+        <script src="../js/navbar.js"></script>
+</body>
 </html>
