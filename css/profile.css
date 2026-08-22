@@ -1,0 +1,526 @@
+/* =========================================================
+   FLYRA PROFILE
+========================================================= */
+
+:root {
+  --primary: #086b5d;
+  --primary-hover: #043d35;
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #0e2a26;
+  --nav-text: #4a5565;
+  --muted: #788290;
+  --input: #eff8f6;
+  --border: #dce9e6;
+  --badge: #e7f5f1;
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --danger: #dc4c4c;
+  --shadow: 0 8px 30px -4px rgba(4, 61, 53, 0.1);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode {
+  --primary: #0ea58f;
+  --primary-hover: #087568;
+  --bg: #121212;
+  --card: #1f1f1f;
+  --text: #f5f5f5;
+  --nav-text: #d1d5db;
+  --muted: #9ca3af;
+  --input: #2a2a2a;
+  --border: #333333;
+  --badge: #263f3b;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger: #ff7373;
+  --shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+.navbar {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 0;
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-container {
+  max-width: 1200px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
+
+/* Navbar Links */
+
+.navbar-nav {
+  align-items: center;
+}
+
+.navbar-nav .nav-link {
+  color: var(--nav-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px !important;
+  white-space: nowrap;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Navbar Actions */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Login */
+
+.login-btn {
+  padding: 7px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.login-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Dark Mode Button */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Mobile Navbar Button */
+
+.navbar-toggler {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.navbar-toggler i {
+  color: var(--text);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.profile-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 100px auto;
+  padding: 50px 25px 60px;
+}
+
+/* =========================
+   PROFILE GRID
+========================= */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 35px;
+  width: 100%;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  min-width: 0;
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   AVATAR
+========================= */
+
+.avatar-section {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.avatar-wrapper {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  display: block;
+}
+
+.avatar-section h2 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+.user-role {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* =========================
+   PROFILE FORM
+========================= */
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--input);
+  color: var(--text);
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+.form-group input::placeholder {
+  color: var(--muted);
+}
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.btn-save {
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background: var(--primary-hover);
+}
+
+/* =========================
+   BOOKING HEADER
+========================= */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.section-header h2 i {
+  color: var(--primary);
+}
+
+.badge {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--badge);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================
+   FLIGHT TICKET
+========================= */
+
+.flight-ticket {
+  padding: 20px;
+  background: var(--input);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.status.confirmed {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =========================
+   FLIGHT ROUTE
+========================= */
+
+.flight-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.flight-route h3 {
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.flight-route p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.flight-icon {
+  position: relative;
+  width: 40%;
+  color: var(--primary);
+  text-align: center;
+}
+
+.flight-icon .line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+}
+
+.flight-icon i {
+  position: relative;
+  z-index: 1;
+  padding: 0 8px;
+  background: var(--input);
+}
+
+/* =========================
+   TICKET DETAILS
+========================= */
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.detail-item span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.detail-item strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   CANCEL BUTTON
+========================= */
+
+.btn-cancel {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* =========================
+   MEDIUM
+========================= */
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    width: 100%;
+    padding: 15px 0;
+    background: var(--bg);
+  }
+
+  .navbar-nav {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .navbar-nav .nav-link {
+    width: 100%;
+    padding: 9px 5px !important;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 575px) {
+  .profile-container {
+    padding: 35px 15px 40px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 17px;
+  }
+
+  .navbar-brand img {
+    height: 48px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ticket-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .flight-route h3 {
+    font-size: 1.5rem;
+  }
+
+  .ticket-details {
+    grid-template-columns: 1fr;
+  }
+}
