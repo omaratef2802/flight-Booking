@@ -6,7 +6,7 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 - Start Apache and MySQL in XAMPP.
 - Database: `flight_booking`.
 - If the 16 tables already exist, do not import the schema again.
-- Configure MySQL credentials in `config/db.php` if needed.
+- The local XAMPP default is MySQL port `3309`; change `DB_PORT` if your setup differs.
 - Open `http://localhost/flight-Booking/flight-booking-api/health`; expected response: `{"status":"ok","database":"connected"}`.
 
 ## Endpoints
@@ -33,4 +33,4 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 If you retained the original JSON file locally, run:
 `php database/seed.php /absolute/path/to/data.json`
 
-The CLI-only importer imports airlines, airports, destinations, payment methods, flights, offers and offer relations. It does not import users or bookings. Run `database/migrations/001_airline_code_non_unique.sql` first because the old dataset repeats airline codes. The application never reads the JSON file during normal operation.
+The CLI-only importer imports airlines, airports, destinations, payment methods, flights, offers and offer relations. It does not import users or bookings. Run `database/migrations/001_airline_code_non_unique.sql` first because the old dataset repeats airline codes. Run `database/migrations/002_egyptian_destinations.sql` to add Cairo and Sharm El Sheikh to the Africa destination group if they are missing. The application never reads the JSON file during normal operation.
