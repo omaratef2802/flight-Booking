@@ -1,0 +1,25 @@
+name: Validate Flight Booking
+on:
+  push:
+    branches: ["main", "integration/php-mysqli-backend"]
+  pull_request:
+    branches: ["main"]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mysqli
+      - name: Check PHP syntax
+        run: find flight-booking-api -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          for file in js/*.js; do node --check "$file"; done
