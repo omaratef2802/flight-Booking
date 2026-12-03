@@ -1,52 +1,29 @@
 const navbar = document.getElementById("navbar");
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark") {
+if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark-mode");
-  if (themeIcon) {
-    themeIcon.classList.remove("fa-moon");
-    themeIcon.classList.add("fa-sun");
-  }
+  themeIcon?.classList.replace("fa-moon", "fa-sun");
 }
-if (themeToggle) {
-  themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark-mode");
-    if (document.body.classList.contains("dark-mode")) {
-      localStorage.setItem("theme", "dark");
-      if (themeIcon) {
-        themeIcon.classList.remove("fa-moon");
-        themeIcon.classList.add("fa-sun");
-      }
-    } else {
-      localStorage.setItem("theme", "light");
-      if (themeIcon) {
-        themeIcon.classList.remove("fa-sun");
-        themeIcon.classList.add("fa-moon");
-      }
-    }
-  });
-}
+themeToggle?.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const dark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("theme", dark ? "dark" : "light");
+  themeIcon?.classList.toggle("fa-moon", !dark);
+  themeIcon?.classList.toggle("fa-sun", dark);
+});
 function logout() {
   localStorage.removeItem("currentUser");
+  localStorage.removeItem("flightBookingToken");
   window.location.href = "../html/login.html";
 }
-const desktopLogout = document.getElementById("desktopLogout");
-const mobileLogout = document.getElementById("mobileLogout");
-if (desktopLogout) {
-  desktopLogout.addEventListener("click", logout);
-}
-if (mobileLogout) {
-  mobileLogout.addEventListener("click", function (e) {
-    e.preventDefault();
-    logout();
-  });
-}
+document.getElementById("desktopLogout")?.addEventListener("click", logout);
+document.getElementById("mobileLogout")?.addEventListener("click", event => {
+  event.preventDefault();
+  logout();
+});
 document.body.classList.add("page-ready");
-window.addEventListener("scroll", function () {
-  if (window.scrollY > 50) {
-    navbar.classList.add("scrolled");
-  } else {
-    navbar.classList.remove("scrolled");
-  }
+window.addEventListener("scroll", () => {
+  if (!navbar) return;
+  navbar.classList.toggle("scrolled", window.scrollY > 50);
 });
