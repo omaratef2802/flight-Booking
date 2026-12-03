@@ -148,11 +148,18 @@ function renderFlights(items, airlines) {
     }
 
     priceRanges.forEach(input => input.addEventListener("input", () => {
+      priceRanges.forEach(other => { if (other !== input) other.value = input.value; });
       updatePriceBubbles(currency);
       applyFilters();
     }));
-    airlineSelectors.forEach(select => select.addEventListener("change", applyFilters));
-    sortSelectors.forEach(select => select.addEventListener("change", applyFilters));
+    airlineSelectors.forEach(select => select.addEventListener("change", () => {
+      airlineSelectors.forEach(other => { if (other !== select) other.value = select.value; });
+      applyFilters();
+    }));
+    sortSelectors.forEach(select => select.addEventListener("change", () => {
+      sortSelectors.forEach(other => { if (other !== select) other.value = select.value; });
+      applyFilters();
+    }));
     stopCheckboxes.forEach(input => input.addEventListener("change", applyFilters));
 
     updatePriceBubbles(currency);
