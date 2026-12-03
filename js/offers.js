@@ -1,63 +1,42 @@
-fetch("../data.json")
-  .then((response) => response.json())
-  .then((data) => {
-    const destinations = data.destinations;
-    const offers = data.offers;
+import { getOffers, getDestinations } from "./data.js";
 
-    const offersContainer =
-      document.getElementsByClassName("offers-container")[0];
+const offersContainer = document.querySelector(".offers-container");
 
-    function renderOffers(offers) {
-      offersContainer.innerHTML = "";
-      for (const offer of offers) {
-        const img = offer.image;
-        const off = offer.discountPercent;
-        const title = offer.title;
-        const description = offer.description;
-        const destinationIds = offer.destinationIds;
-        const validUntil = offer.validUntil;
-        const tagsHTML = destinationIds
-          .map(
-            (tag) =>
-              `<div class="destination-tag">${destinations[tag].name}</div>`,
-          )
-          .join("");
-        const offerCard = document.createElement("div");
-        offerCard.classList.add("offer-card", "col-12", "col-md-4");
+(async function loadOffers() {
+  try {
+    const [offers, destinations] = await Promise.all([getOffers(), getDestinations()]);
+    const destinationById = new Map(destinations.map(item => [Number(item.id), item]));
+    offersContainer.innerHTML = "";
 
-        offerCard.innerHTML = `
-         <div class="image-container p-0">
-            <span class="off">${off}% OFF</span>
-            <img src="../${img}">
+    for (const offer of offers) {
+      const tagsHTML = (offer.destinationIds || [])
+        .map(id => destinationById.get(Number(id)))
+        .filter(Boolean)
+        .map(item => `<div class="destination-tag">${item.name}</div>`)
+        .join("");
+      const card = document.createElement("div");
+      card.className = "offer-card col-12 col-md-4";
+      card.innerHTML = `
+        <div class="image-container p-0">
+          <span class="off">${offer.discountPercent}% OFF</span>
+          <img src="../${offer.image || ""}" alt="${offer.title}">
         </div>
-
         <div class="body">
-         <h6 class="card-title">${title}</h6>
-         <p class="card-description">${description}</p>
-         <div class="tags">
-            ${tagsHTML}
-         </div>
-         <hr>
-         <div class="cta">
-            <div class="valid-until">
-                <p  class="m-0">Valid Until</p>
-                <h6>${validUntil}</h6>
-            </div>
-            <button class="offer-details" onclick="viewOfferFlights(${offer.id})">Explore Offer</button>
-         </div>
-         </div>
-       
-       `;
-        offersContainer.appendChild(offerCard);
-      }
+          <h6 class="card-title">${offer.title}</h6>
+          <p class="card-description">${offer.description || ""}</p>
+          <div class="tags">${tagsHTML}</div>
+          <hr>
+          <div class="cta">
+            <div class="valid-until"><p class="m-0">Valid Until</p><h6>${offer.validUntil || "While available"}</h6></div>
+            <button class="offer-details">Explore Offer</button>
+          </div>
+        </div>`;
+      card.querySelector("button").addEventListener("click", () => {
+        location.href = `offer-flights.html?id=${offer.id}`;
+      });
+      offersContainer.appendChild(card);
     }
-    renderOffers(offers);
-    function viewOfferFlights(offerID) {
-      window.location.href = `offer-flights.html?id=${offerID}`;
-    }
-
-    window.viewOfferFlights = viewOfferFlights;
-  })
-  .catch((error) => {
-    console.log("ERror fetching offers", error);
-  });
+  } catch (error) {
+    offersContainer.innerHTML = `<p class="text-danger">${error.message}</p>`;
+  }
+})();

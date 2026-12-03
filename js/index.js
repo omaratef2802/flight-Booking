@@ -16,7 +16,7 @@ const destContain = document.getElementById("destContain");
       const opt = document.createElement("option");
       opt.value = elm.name.toLowerCase();
       opt.textContent = elm.name;
-      switch (elm.region.toLowerCase()) {
+      switch ((elm.region || "other").toLowerCase()) {
         case "europe":
           optgroub[0].appendChild(opt);
           optgroub[4].appendChild(opt.cloneNode(true));
@@ -87,46 +87,26 @@ const imgUniq = [];
 
 function displayDestinations(data) {
   destContain.innerHTML = "";
-
-  for (let i = 0; i < 4; i++) {
-    let elm = data[getRandom(data.length, 1)];
-    if (imgUniq.includes(elm)) {
-      i--;
-      continue;
-    }
-    imgUniq.push(elm);
+  if (!data.length) {
+    destContain.innerHTML = "<p class='text-secondary text-center py-4'>No destinations available yet. Import the catalogue data to get started.</p>";
+    return;
+  }
+  const featured = [...data].sort(() => Math.random() - 0.5).slice(0, 4);
+  for (const elm of featured) {
     destContain.innerHTML += `
       <div class="col-10 col-md-6 col-lg-3 flex-wrap">
         <div class="destination-card">
-          <img
-            src= "../images/destination/${elm.name.toLowerCase()}.jpg"
-            alt="${elm.name}"
-            loading="lazy"
-            class="destination-image"
-          >
+          <img src="../images/destination/${elm.name.toLowerCase()}.jpg" alt="${elm.name}" loading="lazy" class="destination-image">
           <div class="destination-body">
             <div class="d-flex justify-content-between flex-wrap align-items-center mb-3">
-              <h3 class="destination-title mb-0">
-                ${elm.name}
-              </h3>
-              <span class="destination-price">
-                from $${elm.startingPrice}
-              </span>
+              <h3 class="destination-title mb-0">${elm.name}</h3>
+              <span class="destination-price">from $${elm.startingPrice}</span>
             </div>
-            <p class="destination-description">
-              ${elm.description}
-            </p>
-            <button
-              class="destination-button"
-              data-city="${elm.name.toLowerCase()}"
-              data-id="${elm.id}"
-            >
-              View Flights
-            </button>
+            <p class="destination-description">${elm.description || ""}</p>
+            <button class="destination-button" data-city="${elm.name.toLowerCase()}" data-id="${elm.id}">View Flights</button>
           </div>
         </div>
-      </div>
-    `;
+      </div>`;
   }
 }
 destContain.addEventListener("click", (e) => {

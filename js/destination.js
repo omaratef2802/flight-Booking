@@ -62,7 +62,7 @@ destFilt.forEach((btn) => {
     const data =
       region === "all"
         ? dfilter
-        : dfilter.filter((elm) => elm.region.toLowerCase() === region);
+        : dfilter.filter((elm) => (elm.region || "other").toLowerCase() === region);
     displayDestinations(data);
   });
 });

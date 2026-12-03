@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "FlightGo PHP MySQLi API",
+    "_postman_id": "a9e9e6b2-3b9a-4b10-9b73-0e88a7a2c5d1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/flight-Booking/flight-booking-api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Flights",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/flights"
+      }
+    },
+    {
+      "name": "Flight details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/flights/1"
+      }
+    },
+    {
+      "name": "Airlines",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/airlines"
+      }
+    },
+    {
+      "name": "Airports",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/airports"
+      }
+    },
+    {
+      "name": "Destinations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/destinations"
+      }
+    },
+    {
+      "name": "Offers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/offers"
+      }
+    },
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstName\":\"Demo\",\"lastName\":\"User\",\"email\":\"demo@example.com\",\"password\":\"DemoPass123\",\"phone\":\"01000000000\",\"nationality\":\"Egyptian\"}"
+        },
+        "url": "{{baseUrl}}/auth/signup"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"demo@example.com\",\"password\":\"DemoPass123\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "My profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "My bookings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/bookings"
+      }
+    }
+  ]
+}

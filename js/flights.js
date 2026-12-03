@@ -66,7 +66,7 @@ if (flightSearch?.to) {
         !flightSearch.to ||
         flight.to.city.toLowerCase() === flightSearch.to.toLowerCase();
 
-      return matchFrom && matchTo;
+      return matchFrom && matchTo && (!flightSearch.date || flight.departureDate === flightSearch.date);
     });
   } else {
     allFlights = flights;
