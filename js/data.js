@@ -1,4 +1,8 @@
-const API_BASE = new URL("../flight-booking-api", import.meta.url).href.replace(/\/$/, "");
+const apiPath = new URL("../flight-booking-api", import.meta.url).pathname;
+const apiOrigin = ["5500", "5501"].includes(window.location.port)
+  ? `${window.location.protocol}//${window.location.hostname}`
+  : window.location.origin;
+const API_BASE = `${apiOrigin}${apiPath}`.replace(/\/$/, "");
 
 export function getToken() {
   return localStorage.getItem("flightBookingToken");
