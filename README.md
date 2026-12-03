@@ -11,7 +11,7 @@ Frontend + PHP/MySQLi backend integration.
 1. Extract this repository inside `/Applications/XAMPP/xamppfiles/htdocs/flight-Booking`.
 2. Open XAMPP and start **Apache** and **MySQL**.
 3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. If the 16 project tables already exist, do **not** import the structure again. If they do not exist, import `flight-booking-api/database/flight_booking_structure.sql` (or your saved schema export).
+4. If the 16 project tables already exist, do **not** import the structure again. If they do not exist, import the saved phpMyAdmin structure export (`flight_booking.sql`) that you already used to create this database.
 5. Run `flight-booking-api/database/migrations/001_airline_code_non_unique.sql` once in phpMyAdmin. The source dataset contains repeated airline codes, so airline code is indexed but not unique.
 6. If you still have a local copy of the old seed JSON, import only its public catalogue data from Terminal:
    `php flight-booking-api/database/seed.php /absolute/path/to/data.json`
