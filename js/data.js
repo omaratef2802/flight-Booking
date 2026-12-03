@@ -59,9 +59,18 @@ function mapBooking(row) {
     passenger: row.passenger || { firstName: "", lastName: "", email: "", phone: "", nationality: "" } };
 }
 
-export async function getUser() {
-  const user = JSON.parse(localStorage.getItem("currentUser") || "null");
-  return user ? [user] : [];
+export async function getCurrentUser() {
+  const result = await apiRequest("/auth/me");
+  const row = result.user || {};
+  const user = {
+    ...row,
+    id: Number(row.id),
+    _id: Number(row.id),
+    firstName: row.firstName || row.first_name || "",
+    lastName: row.lastName || row.last_name || ""
+  };
+  localStorage.setItem("currentUser", JSON.stringify(user));
+  return user;
 }
 export async function getDestinations() { return (await apiRequest("/destinations")).map(mapDestination); }
 export async function getAirlines() { return apiRequest("/airlines"); }
