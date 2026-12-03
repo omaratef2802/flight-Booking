@@ -8,6 +8,8 @@ const rememberMe = document.getElementById("rememberMe");
 const showLoginPassword = document.getElementById("showLoginPassword");
 const accountsList = document.getElementById("savedAccounts");
 
+localStorage.removeItem("savedAccounts");
+if (!localStorage.getItem("flightBookingToken")) localStorage.removeItem("currentUser");
 const savedEmails = JSON.parse(localStorage.getItem("savedEmails") || "[]");
 savedEmails.forEach(email => {
   const option = document.createElement("option");
