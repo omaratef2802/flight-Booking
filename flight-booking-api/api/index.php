@@ -61,8 +61,8 @@ try {
 
     if ($resource === 'flights' && $method === 'GET') {
         $sql = 'SELECT f.*, a.name AS airline_name, a.code AS airline_code, a.logo AS airline_logo,
-                COALESCE(NULLIF(f.departure_city, ""), dep.city) AS departure_city,
-                COALESCE(NULLIF(f.arrival_city, ""), arr.city) AS arrival_city,
+                dep.city AS departure_city,
+                arr.city AS arrival_city,
                 dep.code AS departure_code, dep.name AS departure_airport,
                 arr.code AS arrival_code, arr.name AS arrival_airport
                 FROM flights f JOIN airlines a ON a.id=f.airline_id
