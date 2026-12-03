@@ -3,6 +3,7 @@ import { getFlights, getAirlines, getBookings, cancelBooking } from "./data.js";
 const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 if (!currentUser || !localStorage.getItem("flightBookingToken")) {
   location.href = "../html/login.html?returnUrl=" + encodeURIComponent(location.href);
+  throw new Error("Authentication required");
 }
 const bookingSection = document.querySelector(".booking-section");
 const fullName = `${currentUser.firstName || ""} ${currentUser.lastName || ""}`.trim();
