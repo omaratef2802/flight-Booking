@@ -185,10 +185,23 @@ try {
             } catch (Throwable $e) { $conn->rollback(); throw $e; }
         }
         if ($method === 'DELETE' && $id !== null) {
-            $uid=(int)$user['id']; $stmt=$conn->prepare('DELETE FROM bookings WHERE id=? AND user_id=?');
-            $stmt->bind_param('ii',$id,$uid); $stmt->execute();
-            if (!$stmt->affected_rows) jsonResponse(['message'=>'Booking not found'],404);
-            jsonResponse(['message'=>'Booking cancelled']);
+            $uid=(int)$user['id'];
+            $conn->begin_transaction();
+            try {
+                $q=$conn->prepare('SELECT status FROM bookings WHERE id=? AND user_id=? FOR UPDATE');
+                $q->bind_param('ii',$id,$uid); $q->execute(); $existing=$q->get_result()->fetch_assoc();
+                if (!$existing) { $conn->rollback(); jsonResponse(['message'=>'Booking not found'],404); }
+                if ($existing['status'] === 'cancelled') { $conn->commit(); jsonResponse(['message'=>'Booking already cancelled']); }
+                $oldStatus=$existing['status']; $newStatus='cancelled';
+                $u=$conn->prepare('UPDATE bookings SET status=? WHERE id=? AND user_id=?');
+                $u->bind_param('sii',$newStatus,$id,$uid); $u->execute();
+                $h=$conn->prepare('INSERT INTO booking_status_history (booking_id,old_status,new_status) VALUES (?,?,?)');
+                $h->bind_param('iss',$id,$oldStatus,$newStatus); $h->execute();
+                $p=$conn->prepare('UPDATE payments SET payment_status=? WHERE booking_id=? AND payment_status=\'pending\'');
+                $p->bind_param('si',$newStatus,$id); $p->execute();
+                $conn->commit();
+                jsonResponse(['message'=>'Booking cancelled']);
+            } catch (Throwable $e) { $conn->rollback(); throw $e; }
         }
     }
 
