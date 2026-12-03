@@ -157,9 +157,21 @@ try {
             if ($flightId<1 || !is_array($passenger) || empty($passenger['firstName']) || empty($passenger['lastName'])) {
                 jsonResponse(['message'=>'Flight and passenger first/last name are required'],422);
             }
-            $q=$conn->prepare('SELECT id,price,currency FROM flights WHERE id=?');
+            $passengerEmail = strtolower(cleanString($passenger['email'] ?? ''));
+            $passengerPhone = cleanString($passenger['phone'] ?? '');
+            $passengerNationality = cleanString($passenger['nationality'] ?? '');
+            if (!filter_var($passengerEmail, FILTER_VALIDATE_EMAIL) || strlen($passengerPhone) < 8 || $passengerNationality === '') {
+                jsonResponse(['message'=>'A valid passenger email, phone number, and nationality are required'],422);
+            }
+            if (!in_array($methodName, ['card','bank','wallet'], true)) {
+                jsonResponse(['message'=>'Please choose a valid preferred payment method'],422);
+            }
+            $q=$conn->prepare('SELECT id,price,currency,departure_date FROM flights WHERE id=?');
             $q->bind_param('i',$flightId); $q->execute(); $flight=$q->get_result()->fetch_assoc();
             if (!$flight) jsonResponse(['message'=>'Flight not found'],404);
+            if ($flight['departure_date'] < date('Y-m-d')) {
+                jsonResponse(['message'=>'This flight has already departed and cannot be booked'],422);
+            }
             $conn->begin_transaction();
             try {
                 $uid=(int)$user['id']; $status='pending'; $paymentMethodId=null;
