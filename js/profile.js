@@ -44,6 +44,7 @@ async function loadBookings() {
         <div class="detail-item"><span>Date</span><strong>${escapeHTML(flight.departureDate)}</strong></div>
         <div class="detail-item"><span>Time</span><strong>${escapeHTML(flight.departureTime)}</strong></div>
         <div class="detail-item"><span>Seat</span><strong>${escapeHTML(booking.seat || "Not assigned")}</strong></div>
+        <div class="detail-item"><span>Payment</span><strong>${escapeHTML(booking.paymentStatus || "pending")}</strong></div>
         <div class="detail-item"><span>Gate</span><strong>${escapeHTML(flight.gate || "-")}</strong></div>
       </div>
       <div class="ticket-actions"><button class="btn-cancel" type="button">${status === "cancelled" ? "Cancelled" : "Cancel Flight"}</button></div>`;
