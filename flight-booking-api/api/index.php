@@ -139,7 +139,8 @@ try {
             $uid=(int)$user['id'];
             $stmt=$conn->prepare('SELECT b.*,f.flight_number,f.departure_date,f.departure_time,f.arrival_time,
                 a.name AS airline_name,dep.code AS departure_code,arr.code AS arrival_code,
-                p.payment_status AS payment_status,p.transaction_reference AS transaction_reference
+                p.payment_status AS payment_status,p.transaction_reference AS transaction_reference,
+                p.amount AS payment_amount,p.currency AS payment_currency
                 FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airlines a ON a.id=f.airline_id
                 JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id
                 LEFT JOIN payments p ON p.booking_id=b.id
