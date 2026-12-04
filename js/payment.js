@@ -11,6 +11,8 @@ const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];
 const confirmBtn = document.querySelector(".confirm-btn");
 const alertBox = document.querySelector(".payment-alert");
 const demoOutcome = document.querySelector("#demo-outcome");
+const cardDetails = document.querySelector("#card-details");
+const cardInputs = ["cardholder-name", "card-number", "card-expiry", "card-cvv"].map(id => document.getElementById(id));
 const passengerForm = document.querySelector(".form");
 const flightId = new URLSearchParams(location.search).get("id");
 
@@ -98,12 +100,53 @@ function validatePassenger() {
   return true;
 }
 
+function updatePaymentFields() {
+  if (cardDetails) cardDetails.hidden = selectedPaymentMethod !== "card";
+}
+const cardNumberInput = document.getElementById("card-number");
+cardNumberInput?.addEventListener("input", () => {
+  const digits = cardNumberInput.value.replace(/\D/g, "").slice(0, 16);
+  cardNumberInput.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+});
+const expiryInput = document.getElementById("card-expiry");
+expiryInput?.addEventListener("input", () => {
+  const digits = expiryInput.value.replace(/\D/g, "").slice(0, 4);
+  expiryInput.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+});
+document.getElementById("card-cvv")?.addEventListener("input", event => {
+  event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
+});
+function validateCardDetails() {
+  if (selectedPaymentMethod !== "card") return true;
+  const [holder, number, expiry, cvv] = cardInputs;
+  const digits = number?.value.replace(/\D/g, "") || "";
+  const expiryMatch = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(expiry?.value || "");
+  let validExpiry = false;
+  if (expiryMatch) {
+    const month = Number(expiryMatch[1]);
+    const year = 2000 + Number(expiryMatch[2]);
+    const now = new Date();
+    validExpiry = year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1);
+  }
+  const checks = [
+    [holder, /^[\p{L}\p{M}][\p{L}\p{M} .\x27-]{1,}$/u.test(holder?.value.trim() || "")],
+    [number, /^\d{13,19}$/.test(digits)],
+    [expiry, validExpiry],
+    [cvv, /^\d{3,4}$/.test(cvv?.value || "")]
+  ];
+  const invalid = checks.find(([input, valid]) => !input || !valid)?.[0];
+  checks.forEach(([input, valid]) => input?.classList.toggle("is-invalid", !valid));
+  if (invalid) { invalid.focus(); showMessage("Enter fictional card details in the required format to continue the demo.", "error"); return false; }
+  return true;
+}
+function clearCardDetails() { cardInputs.forEach(input => { if (input) input.value = ""; }); }
 paymentInputs.forEach(input => {
   input.addEventListener("change", () => {
     selectedPaymentMethod = input.value || input.id;
     paymentInputs.forEach(option => {
       option.closest(".card-one, .card-two, .card-three")?.classList.toggle("selected", option.checked);
     });
+    updatePaymentFields();
     confirmBtn.disabled = !currentFlight || isProcessing;
     showMessage(`${input.labels?.[0]?.textContent.trim() || selectedPaymentMethod} selected. This checkout will simulate the payment; no real charge will be made.`, "info");
   });
@@ -147,6 +190,8 @@ async function processPayment() {
     return;
   }
 
+  if (!validateCardDetails()) return;
+
   isProcessing = true;
   confirmBtn.disabled = true;
   confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing demo payment...';
@@ -174,12 +219,14 @@ async function processPayment() {
     showMessage("Booking created. Running the demo payment...", "info");
     const payment = await confirmDemoPayment(pendingBookingId, selectedPaymentMethod, demoOutcome?.value || "success");
     if (payment.success === false || payment.paymentStatus === "failed") {
+      clearCardDetails();
       showMessage(`Demo payment declined (${payment.transactionReference || "test transaction"}). Your booking is still pending. Choose successful payment and try again.`, "error");
       confirmBtn.disabled = false;
       confirmBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Retry Demo Payment';
       return;
     }
 
+    clearCardDetails();
     localStorage.setItem("userbooking", JSON.stringify({
       bookingId: payment.bookingId || pendingBookingId,
       flightId: Number(flightId),
