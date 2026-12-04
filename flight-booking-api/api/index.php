@@ -139,7 +139,7 @@ try {
             $uid=(int)$user['id'];
             $stmt=$conn->prepare('SELECT b.*,f.flight_number,f.departure_date,f.departure_time,f.arrival_time,
                 a.name AS airline_name,dep.code AS departure_code,arr.code AS arrival_code,
-                p.payment_status AS payment_status
+                p.payment_status AS payment_status,p.transaction_reference AS transaction_reference
                 FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airlines a ON a.id=f.airline_id
                 JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id
                 LEFT JOIN payments p ON p.booking_id=b.id
@@ -245,14 +245,15 @@ try {
             if ($payment['payment_status'] === 'paid' && $payment['status'] === 'confirmed') {
                 $conn->commit();
                 jsonResponse(['message'=>'Demo payment was already confirmed','bookingId'=>$bookingId,
-                    'bookingStatus'=>'confirmed','paymentStatus'=>'paid','demo'=>true]);
+                    'bookingStatus'=>'confirmed','paymentStatus'=>'paid','transactionReference'=>$transactionReference,'demo'=>true]);
             }
 
             $paid = 'paid';
             $confirmed = 'confirmed';
             $paymentId = (int)$payment['payment_id'];
-            $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NOW() WHERE id=?');
-            $updatePayment->bind_param('si',$paid,$paymentId);
+            $transactionReference = 'DEMO-' . $bookingId . '-' . strtoupper(bin2hex(random_bytes(4)));
+            $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NOW(),transaction_reference=? WHERE id=?');
+            $updatePayment->bind_param('ssi',$paid,$transactionReference,$paymentId);
             $updatePayment->execute();
 
             $oldStatus = $payment['status'];
