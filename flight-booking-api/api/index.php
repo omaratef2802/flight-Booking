@@ -138,9 +138,11 @@ try {
         if ($method === 'GET') {
             $uid=(int)$user['id'];
             $stmt=$conn->prepare('SELECT b.*,f.flight_number,f.departure_date,f.departure_time,f.arrival_time,
-                a.name AS airline_name,dep.code AS departure_code,arr.code AS arrival_code
+                a.name AS airline_name,dep.code AS departure_code,arr.code AS arrival_code,
+                p.payment_status AS payment_status
                 FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airlines a ON a.id=f.airline_id
                 JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id
+                LEFT JOIN payments p ON p.booking_id=b.id
                 WHERE b.user_id=? ORDER BY b.booking_date DESC');
             $stmt->bind_param('i',$uid); $stmt->execute(); $rows=$stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             foreach ($rows as &$booking) {
@@ -214,6 +216,61 @@ try {
                 $conn->commit();
                 jsonResponse(['message'=>'Booking cancelled']);
             } catch (Throwable $e) { $conn->rollback(); throw $e; }
+        }
+    }
+
+    if ($resource === 'payments' && ($segments[1] ?? '') === 'confirm' && $method === 'POST') {
+        $user = authenticatedUser();
+        $data = requestBody();
+        $bookingId = (int)($data['bookingId'] ?? 0);
+        if ($bookingId < 1) jsonResponse(['message'=>'A valid booking ID is required'],422);
+
+        $conn->begin_transaction();
+        try {
+            $uid = (int)$user['id'];
+            $stmt = $conn->prepare('SELECT b.id,b.status,p.payment_status,p.id AS payment_id
+                FROM bookings b JOIN payments p ON p.booking_id=b.id
+                WHERE b.id=? AND b.user_id=? FOR UPDATE');
+            $stmt->bind_param('ii',$bookingId,$uid);
+            $stmt->execute();
+            $payment = $stmt->get_result()->fetch_assoc();
+            if (!$payment) {
+                $conn->rollback();
+                jsonResponse(['message'=>'Booking payment was not found'],404);
+            }
+            if ($payment['status'] === 'cancelled') {
+                $conn->rollback();
+                jsonResponse(['message'=>'This booking has been cancelled'],409);
+            }
+            if ($payment['payment_status'] === 'paid' && $payment['status'] === 'confirmed') {
+                $conn->commit();
+                jsonResponse(['message'=>'Demo payment was already confirmed','bookingId'=>$bookingId,
+                    'bookingStatus'=>'confirmed','paymentStatus'=>'paid','demo'=>true]);
+            }
+
+            $paid = 'paid';
+            $confirmed = 'confirmed';
+            $paymentId = (int)$payment['payment_id'];
+            $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NOW() WHERE id=?');
+            $updatePayment->bind_param('si',$paid,$paymentId);
+            $updatePayment->execute();
+
+            $oldStatus = $payment['status'];
+            $updateBooking = $conn->prepare('UPDATE bookings SET status=? WHERE id=? AND user_id=?');
+            $updateBooking->bind_param('sii',$confirmed,$bookingId,$uid);
+            $updateBooking->execute();
+
+            if ($oldStatus !== $confirmed) {
+                $history = $conn->prepare('INSERT INTO booking_status_history (booking_id,old_status,new_status) VALUES (?,?,?)');
+                $history->bind_param('iss',$bookingId,$oldStatus,$confirmed);
+                $history->execute();
+            }
+            $conn->commit();
+            jsonResponse(['message'=>'Demo payment completed successfully','bookingId'=>$bookingId,
+                'bookingStatus'=>'confirmed','paymentStatus'=>'paid','demo'=>true]);
+        } catch (Throwable $e) {
+            $conn->rollback();
+            throw $e;
         }
     }
 
