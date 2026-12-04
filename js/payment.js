@@ -242,6 +242,7 @@ async function processPayment() {
     sessionStorage.removeItem(pendingBookingKey);
     location.href = `success.html?id=${encodeURIComponent(flightId)}&bookingId=${encodeURIComponent(pendingBookingId)}`;
   } catch (error) {
+    clearCardDetails();
     showMessage(error.message || "We could not complete the booking. Please try again.", "error");
     confirmBtn.disabled = false;
     confirmBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Try Again';
