@@ -125,6 +125,7 @@ async function initPaymentPage() {
     }
 
     const [user, flight] = await Promise.all([getCurrentUser(), getFlight(flightId)]);
+    currentFlight = flight;
     renderFlight(flight);
     setPassengerDefaults(user);
     confirmBtn.disabled = true;
@@ -136,7 +137,7 @@ async function initPaymentPage() {
 }
 
 async function processPayment() {
-  if (isProcessing || !currentFlight && !summaryDetails.textContent) return;
+  if (isProcessing || !currentFlight) return;
   if (!validatePassenger()) return;
   if (!selectedPaymentMethod) {
     showMessage("Please select Card, Bank or Wallet before continuing.", "error");
