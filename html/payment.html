@@ -147,6 +147,14 @@
                     <p>Choose a method and a test result below. This is a local simulation only: no real money is charged and no sensitive payment details are requested.</p>
                   </div>
                 </div>
+                <div class="demo-outcome-control">
+                  <label for="demo-outcome">Test transaction result</label>
+                  <select id="demo-outcome" class="form-select" aria-describedby="demo-outcome-help">
+                    <option value="success">Simulate successful payment</option>
+                    <option value="failure">Simulate declined payment</option>
+                  </select>
+                  <small id="demo-outcome-help">Use failure to test a declined payment, then switch to success to retry the same booking.</small>
+                </div>
               </div>
             </div>
           </div>
