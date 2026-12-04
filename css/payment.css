@@ -665,3 +665,15 @@ body.dark-mode .payment-alert.success { background:#143324; color:#b9f0c9; borde
 .cards label {
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
+
+
+/* Fictional card details - demo only */
+.demo-card-warning {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border: 1px solid var(--input-border); border-radius: 10px;
+  background: var(--soft-green); color: var(--Frame4); font-size: 12px; line-height: 1.55;
+}
+.demo-card-warning i { color: var(--Frame6); margin-top: 2px; }
+.card-details[hidden] { display: none !important; }
+.card-details input { width: 100%; letter-spacing: .04em; }
+.card-data-note { color: var(--Frame14); font-size: 12px; line-height: 1.5; }
