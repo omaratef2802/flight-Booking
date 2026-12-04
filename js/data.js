@@ -56,6 +56,7 @@ function mapFlight(row) {
 function mapBooking(row) {
   return { ...row, id: Number(row.id), userId: Number(row.user_id), flightId: Number(row.flight_id),
     seat: row.seat || "", paymentMethod: row.payment_method_name || "", bookingDate: row.booking_date,
+    paymentStatus: row.payment_status || "pending",
     passenger: row.passenger || { firstName: "", lastName: "", email: "", phone: "", nationality: "" } };
 }
 
@@ -87,6 +88,9 @@ export async function createBooking(booking) {
   return apiRequest("/bookings", { method: "POST", body: JSON.stringify(booking) });
 }
 export async function cancelBooking(id) { return apiRequest(`/bookings/${id}`, { method: "DELETE" }); }
+export async function confirmDemoPayment(bookingId) {
+  return apiRequest("/payments/confirm", { method: "POST", body: JSON.stringify({ bookingId }) });
+}
 export async function login(email, password) {
   const result = await apiRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
   localStorage.setItem("flightBookingToken", result.token);
