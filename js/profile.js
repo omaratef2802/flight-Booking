@@ -14,8 +14,23 @@ function showUser(user) {
   document.getElementById("nationality").value = user.nationality || "";
 }
 
+function renderPaymentTotals(bookings) {
+  const target = document.getElementById("payment-total-values");
+  if (!target) return;
+  const totals = new Map();
+  bookings.filter(booking => String(booking.paymentStatus).toLowerCase() === "paid").forEach(booking => {
+    const currency = String(booking.paymentCurrency || "USD").toUpperCase();
+    totals.set(currency, (totals.get(currency) || 0) + Number(booking.paymentAmount || 0));
+  });
+  if (!totals.size) { target.textContent = "No completed payments yet"; return; }
+  target.innerHTML = [...totals.entries()].map(([currency, amount]) => {
+    const formatted = new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
+    return `<span>${escapeHTML(formatted)}</span>`;
+  }).join("");
+}
 async function loadBookings() {
   const [bookings, flights, airlines] = await Promise.all([getBookings(), getFlights(), getAirlines()]);
+  renderPaymentTotals(bookings);
   bookingSection.querySelectorAll(".flight-ticket, .no-bookings, .booking-error").forEach(el => el.remove());
 
   if (!bookings.length) {
