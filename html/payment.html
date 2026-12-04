@@ -147,6 +147,28 @@
                     <p>Choose a method and a test result below. This is a local simulation only: no real money is charged and no sensitive payment details are requested.</p>
                   </div>
                 </div>
+                <div class="card-details" id="card-details" hidden>
+                  <div class="demo-card-warning"><i class="fa-solid fa-circle-info"></i> Demo only. Never enter a real bank card. Use fictional test details; this form is not connected to any payment network.</div>
+                  <div class="cardholder-name">
+                    <label for="cardholder-name">Cardholder Name</label>
+                    <input id="cardholder-name" type="text" placeholder="Name on card" autocomplete="off" maxlength="60" />
+                  </div>
+                  <div class="card-number">
+                    <label for="card-number">Card Number</label>
+                    <input id="card-number" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off" maxlength="19" />
+                  </div>
+                  <div class="card-bottom">
+                    <div class="expiry">
+                      <label for="card-expiry">Expiry Date</label>
+                      <input id="card-expiry" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="off" maxlength="5" />
+                    </div>
+                    <div class="cvv">
+                      <label for="card-cvv">CVV</label>
+                      <input id="card-cvv" type="password" inputmode="numeric" placeholder="•••" autocomplete="off" maxlength="4" />
+                    </div>
+                  </div>
+                  <small class="card-data-note">These fictional details stay in this page only. They are never sent to the server or saved.</small>
+                </div>
                 <div class="demo-outcome-control">
                   <label for="demo-outcome">Test transaction result</label>
                   <select id="demo-outcome" class="form-select" aria-describedby="demo-outcome-help">
