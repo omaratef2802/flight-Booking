@@ -602,3 +602,34 @@ input:focus {
     gap: 20px;
   }
 }
+
+
+/* Checkout improvements */
+.demo-payment-note {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px;
+  border: 1px solid var(--border-color); border-radius: 12px;
+  background: var(--soft-green); color: var(--Frame16);
+}
+.demo-payment-note > i { color: var(--Frame6); font-size: 22px; margin-top: 2px; }
+.demo-payment-note p { margin: 5px 0 0; color: var(--Frame4); font-size: 13px; line-height: 1.6; }
+.card-one.selected label, .card-two.selected label, .card-three.selected label {
+  border-color: var(--Frame6); background: var(--soft-green); color: var(--Frame16);
+  box-shadow: 0 0 0 2px rgba(8,107,93,.10);
+}
+.payment-alert { display:none; margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+.payment-alert:not(:empty) { display:block; }
+.payment-alert.info { background: var(--soft-green); color: var(--Frame16); }
+.payment-alert.error { background: #fff1f1; color: #a32222; border: 1px solid #f2caca; }
+.payment-alert.success { background: #eaf8ef; color: #176b37; border: 1px solid #c5e8d0; }
+body.dark-mode .payment-alert.error { background:#3b2020; color:#ffc6c6; border-color:#633737; }
+body.dark-mode .payment-alert.success { background:#143324; color:#b9f0c9; border-color:#28583c; }
+.confirm-btn:disabled { opacity:.55; cursor:not-allowed; }
+.confirm-btn:focus-visible, .cards label:focus-visible { outline:3px solid rgba(8,107,93,.28); outline-offset:2px; }
+.payment-info input.is-invalid { border-color:#dc3545 !important; }
+.payment-info input[aria-invalid="true"]:focus { box-shadow:0 0 0 3px rgba(220,53,69,.12); }
+@media (max-width: 768px) {
+  .info-content { margin-top: 12px; }
+  .payment-info { padding-top: 22px; }
+  .order-summary { width:100%; }
+  .cards { gap:10px; }
+}
