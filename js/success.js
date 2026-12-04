@@ -26,6 +26,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     const airline = flight.airline || {};
     const passenger = booking.passenger || {};
     const isPaid = booking.paymentStatus === "paid";
+    const transactionReference = booking.transactionReference || "";
 
     confirmationTitle.textContent = isPaid ? "Booking Confirmed!" : "Booking Created";
     confirmationText.textContent = isPaid
@@ -41,8 +42,8 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     gateAndSeat.innerHTML = `<div class="gate"><p>Gate:</p><span>${escapeHTML(flight.gate || "-")}</span></div>
       <div class="flightno"><p>Flight No:</p><span>${escapeHTML(flight.flightNumber)}</span></div>
       <div class="seat"><p>Seat:</p><span>${escapeHTML(booking.seat || "Not assigned")}</span></div>
-      <div class="duration"><p>Payment:</p><span>${isPaid ? "Demo paid" : "Pending"}</span></div>`;
-    personalInfo.innerHTML = `<div class="one"><div class="name"><p>Passenger:</p><span>${escapeHTML(passenger.firstName)} ${escapeHTML(passenger.lastName)}</span></div>
+      <div class="duration"><p>Payment:</p><span>${isPaid ? "Demo paid" : escapeHTML(booking.paymentStatus || "Pending")}</span></div>`;
+    personalInfo.innerHTML = `<div class="transaction-reference"><p>Transaction Reference:</p><span>${escapeHTML(transactionReference || "Not generated")}</span></div><div class="one"><div class="name"><p>Passenger:</p><span>${escapeHTML(passenger.firstName)} ${escapeHTML(passenger.lastName)}</span></div>
       <div class="phone"><p>Phone:</p><span>${escapeHTML(passenger.phone)}</span></div></div>
       <div class="two"><div class="email"><p>Email:</p><span>${escapeHTML(passenger.email)}</span></div>
       <div class="nationali"><p>Nationality:</p><span>${escapeHTML(passenger.nationality)}</span></div></div>`;
