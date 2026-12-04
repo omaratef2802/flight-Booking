@@ -79,7 +79,7 @@
                         <input
                           type="text"
                           placeholder="naema"
-                          id="first_name"
+                          id="first_name" required autocomplete="given-name"
                         />
                       </div>
                       <div class="email">
@@ -87,7 +87,7 @@
                         <input
                           type="email"
                           placeholder="naema@gmail.com"
-                          id="email"
+                          id="email" required autocomplete="email"
                         />
                       </div>
                     </div>
@@ -95,14 +95,14 @@
                     <div class="right">
                       <div class="last-name">
                         <label for="last_name">Last Name *</label> <br />
-                        <input type="text" placeholder="sayed" id="last_name" />
+                        <input type="text" placeholder="sayed" id="last_name" required autocomplete="family-name" />
                       </div>
                       <div class="phone">
                         <label for="phone">Phone *</label> <br />
                         <input
                           type="tel"
                           placeholder="01187653456"
-                          id="phone"
+                          id="phone" required autocomplete="tel"
                         />
                       </div>
                     </div>
@@ -112,7 +112,7 @@
                     <input
                       type="text"
                       placeholder="United States"
-                      id="nationality"
+                      id="nationality" required autocomplete="country-name"
                     />
                   </div>
                 </form>
