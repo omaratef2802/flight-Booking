@@ -88,8 +88,11 @@ export async function createBooking(booking) {
   return apiRequest("/bookings", { method: "POST", body: JSON.stringify(booking) });
 }
 export async function cancelBooking(id) { return apiRequest(`/bookings/${id}`, { method: "DELETE" }); }
-export async function confirmDemoPayment(bookingId) {
-  return apiRequest("/payments/confirm", { method: "POST", body: JSON.stringify({ bookingId }) });
+export async function confirmDemoPayment(bookingId, paymentMethod, outcome = "success") {
+  return apiRequest("/payments/confirm", {
+    method: "POST",
+    body: JSON.stringify({ bookingId, paymentMethod, outcome })
+  });
 }
 export async function login(email, password) {
   const result = await apiRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
