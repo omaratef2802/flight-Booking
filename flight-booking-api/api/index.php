@@ -228,7 +228,7 @@ try {
         $conn->begin_transaction();
         try {
             $uid = (int)$user['id'];
-            $stmt = $conn->prepare('SELECT b.id,b.status,p.payment_status,p.id AS payment_id
+            $stmt = $conn->prepare('SELECT b.id,b.status,p.payment_status,p.transaction_reference,p.id AS payment_id
                 FROM bookings b JOIN payments p ON p.booking_id=b.id
                 WHERE b.id=? AND b.user_id=? FOR UPDATE');
             $stmt->bind_param('ii',$bookingId,$uid);
@@ -245,7 +245,7 @@ try {
             if ($payment['payment_status'] === 'paid' && $payment['status'] === 'confirmed') {
                 $conn->commit();
                 jsonResponse(['message'=>'Demo payment was already confirmed','bookingId'=>$bookingId,
-                    'bookingStatus'=>'confirmed','paymentStatus'=>'paid','transactionReference'=>$transactionReference,'demo'=>true]);
+                    'bookingStatus'=>'confirmed','paymentStatus'=>'paid','transactionReference'=>$payment['transaction_reference'] ?? null,'demo'=>true]);
             }
 
             $paid = 'paid';
