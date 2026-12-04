@@ -21,11 +21,12 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 | GET | `/bookings`, `/payments` | Bearer token |
 | POST | `/bookings` | Bearer token |
 | DELETE | `/bookings/{id}` | Bearer token |
+| POST | `/payments/confirm` | Bearer token |
 
 ## Security and payment notes
 - Passwords are stored with PHP `password_hash()`.
-- Booking and payment rows are created transactionally; payment status remains `pending`.
-- No real payment gateway is connected. Card/bank/wallet fields are currently UI-only and must not be treated as a payment integration.
+- Booking and payment rows are created transactionally. The demo checkout changes a pending payment to `paid` and the booking to `confirmed` only after the authenticated confirmation request.
+- No real payment gateway is connected. Card, bank, and wallet are simulated payment choices only; no card/bank details are collected and no real money is charged.
 - Password reset is disabled until a trusted email verification provider is configured.
 - Use HTTPS and a long random `APP_SECRET` before deployment.
 
