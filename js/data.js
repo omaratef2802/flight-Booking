@@ -56,12 +56,23 @@ function mapFlight(row) {
 function mapBooking(row) {
   return { ...row, id: Number(row.id), userId: Number(row.user_id), flightId: Number(row.flight_id),
     seat: row.seat || "", paymentMethod: row.payment_method_name || "", bookingDate: row.booking_date,
+    paymentStatus: row.payment_status || "pending", transactionReference: row.transaction_reference || "",
+    paymentAmount: Number(row.payment_amount || 0), paymentCurrency: row.payment_currency || "USD",
     passenger: row.passenger || { firstName: "", lastName: "", email: "", phone: "", nationality: "" } };
 }
 
-export async function getUser() {
-  const user = JSON.parse(localStorage.getItem("currentUser") || "null");
-  return user ? [user] : [];
+export async function getCurrentUser() {
+  const result = await apiRequest("/auth/me");
+  const row = result.user || {};
+  const user = {
+    ...row,
+    id: Number(row.id),
+    _id: Number(row.id),
+    firstName: row.firstName || row.first_name || "",
+    lastName: row.lastName || row.last_name || ""
+  };
+  localStorage.setItem("currentUser", JSON.stringify(user));
+  return user;
 }
 export async function getDestinations() { return (await apiRequest("/destinations")).map(mapDestination); }
 export async function getAirlines() { return apiRequest("/airlines"); }
@@ -78,6 +89,12 @@ export async function createBooking(booking) {
   return apiRequest("/bookings", { method: "POST", body: JSON.stringify(booking) });
 }
 export async function cancelBooking(id) { return apiRequest(`/bookings/${id}`, { method: "DELETE" }); }
+export async function confirmDemoPayment(bookingId, paymentMethod, outcome = "success") {
+  return apiRequest("/payments/confirm", {
+    method: "POST",
+    body: JSON.stringify({ bookingId, paymentMethod, outcome })
+  });
+}
 export async function login(email, password) {
   const result = await apiRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
   localStorage.setItem("flightBookingToken", result.token);

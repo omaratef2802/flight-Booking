@@ -27,7 +27,7 @@ registerForm?.addEventListener("submit", async event => {
     nationality: document.getElementById("nationality")
   };
   const errorIds = ["firstNameError", "lastNameError", "emailError", "passwordError",
-    "confirmPasswordError", "phoneError", "nationalityError", "termsError", "idError"];
+    "confirmPasswordError", "phoneError", "nationalityError", "termsError"];
   errorIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ""; });
 
   const required = [["firstName", "First name"], ["lastName", "Last name"], ["email", "Email"],

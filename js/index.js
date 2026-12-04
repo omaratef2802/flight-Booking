@@ -42,7 +42,8 @@ const destContain = document.getElementById("destContain");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const today = new Date().toISOString().split("T")[0];
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
 
   if (ctfm.value === cnto.value && (!dpt.value || dpt.value < today)) {
     dpt.style.outline = "1px solid red";
@@ -91,7 +92,7 @@ function displayDestinations(data) {
     destContain.innerHTML = "<p class='text-secondary text-center py-4'>No destinations available yet. Import the catalogue data to get started.</p>";
     return;
   }
-  const featured = [...data].sort(() => Math.random() - 0.5).slice(0, 4);
+  const featured = [...data].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4);
   for (const elm of featured) {
     destContain.innerHTML += `
       <div class="col-10 col-md-6 col-lg-3 flex-wrap">

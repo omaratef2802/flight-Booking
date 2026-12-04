@@ -15,13 +15,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
-    />
-    <link
+<link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
@@ -85,7 +79,7 @@
                         <input
                           type="text"
                           placeholder="naema"
-                          id="first_name"
+                          id="first_name" required autocomplete="given-name"
                         />
                       </div>
                       <div class="email">
@@ -93,7 +87,7 @@
                         <input
                           type="email"
                           placeholder="naema@gmail.com"
-                          id="email"
+                          id="email" required autocomplete="email"
                         />
                       </div>
                     </div>
@@ -101,14 +95,14 @@
                     <div class="right">
                       <div class="last-name">
                         <label for="last_name">Last Name *</label> <br />
-                        <input type="text" placeholder="sayed" id="last_name" />
+                        <input type="text" placeholder="sayed" id="last_name" required autocomplete="family-name" />
                       </div>
                       <div class="phone">
                         <label for="phone">Phone *</label> <br />
                         <input
                           type="tel"
                           placeholder="01187653456"
-                          id="phone"
+                          id="phone" required autocomplete="tel"
                         />
                       </div>
                     </div>
@@ -118,7 +112,7 @@
                     <input
                       type="text"
                       placeholder="United States"
-                      id="nationality"
+                      id="nationality" required autocomplete="country-name"
                     />
                   </div>
                 </form>
@@ -128,33 +122,71 @@
               <p>Payment Method</p>
               <div class="cards">
                 <div class="card-one">
-                  <input type="radio" id="card" name="payment" />
+                  <input type="radio" id="card" name="payment" value="card" />
                   <label for="card">
                     <i class="fa-regular fa-credit-card"></i> Card
                   </label>
                 </div>
                 <div class="card-two">
-                  <input type="radio" id="bank" name="payment" />
+                  <input type="radio" id="bank" name="payment" value="bank" />
                   <label for="bank">
                     <i class="fa-solid fa-building-columns"></i> Bank
                   </label>
                 </div>
                 <div class="card-three">
-                  <input type="radio" id="wallet" name="payment" />
+                  <input type="radio" id="wallet" name="payment" value="wallet" />
                   <label for="wallet">
                     <i class="fa-solid fa-wallet"></i> Wallet
                   </label>
                 </div>
               </div>
-              <div class="payment-fields"></div>
+              <div class="payment-fields">
+                <div class="demo-payment-note">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <div><strong>Secure demo checkout</strong>
+                    <p>Choose a method and a test result below. This is a local simulation only: no real money is charged and no sensitive payment details are requested.</p>
+                  </div>
+                </div>
+                <div class="card-details" id="card-details" hidden>
+                  <div class="demo-card-warning"><i class="fa-solid fa-circle-info"></i> Demo only. Never enter a real bank card. Use fictional test details; this form is not connected to any payment network.</div>
+                  <div class="cardholder-name">
+                    <label for="cardholder-name">Cardholder Name</label>
+                    <input id="cardholder-name" type="text" placeholder="Name on card" autocomplete="off" maxlength="60" />
+                  </div>
+                  <div class="card-number">
+                    <label for="card-number">Card Number</label>
+                    <input id="card-number" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off" maxlength="19" />
+                  </div>
+                  <div class="card-bottom">
+                    <div class="expiry">
+                      <label for="card-expiry">Expiry Date</label>
+                      <input id="card-expiry" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="off" maxlength="5" />
+                    </div>
+                    <div class="cvv">
+                      <label for="card-cvv">CVV</label>
+                      <input id="card-cvv" type="password" inputmode="numeric" placeholder="•••" autocomplete="off" maxlength="4" />
+                    </div>
+                  </div>
+                  <small class="card-data-note">These fictional details stay in this page only. They are never sent to the server or saved.</small>
+                </div>
+                <div class="demo-outcome-control">
+                  <label for="demo-outcome">Test transaction result</label>
+                  <select id="demo-outcome" class="form-select" aria-describedby="demo-outcome-help">
+                    <option value="success">Simulate successful payment</option>
+                    <option value="failure">Simulate declined payment</option>
+                  </select>
+                  <small id="demo-outcome-help">Use failure to test a declined payment, then switch to success to retry the same booking.</small>
+                </div>
+              </div>
             </div>
           </div>
           <div class="order-summary">
             <h3>Order Summary</h3>
             <div class="summary-details"></div>
             <div class="pricing-details"></div>
-            <button class="confirm-btn">Confirm Booking</button>
-            <p class="terms">By booking, you agree to our Terms & Conditions</p>
+            <div class="payment-alert" role="status" aria-live="polite"></div>
+            <button class="confirm-btn" type="button" disabled><i class="fa-solid fa-lock"></i> Confirm & Pay</button>
+            <p class="terms">Demo transaction only. No real payment is processed.</p>
           </div>
         </div>
       </div>

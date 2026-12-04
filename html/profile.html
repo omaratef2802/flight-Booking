@@ -86,7 +86,7 @@
               />
             </div>
 
-            <h2 id="display-name">Naema Sayed</h2>
+            <h2 id="display-name">Your Profile</h2>
 
             <p class="user-role">Passenger / Traveler</p>
           </div>
@@ -99,7 +99,7 @@
                 Full Name
               </label>
 
-              <input type="text" id="full-name" value="Naema Sayed" readonly />
+              <input type="text" id="full-name" value="" readonly />
             </div>
 
             <!-- Email -->
@@ -112,7 +112,7 @@
               <input
                 type="email"
                 id="email"
-                value="naemasayed@gmail.com"
+                value=""
                 readonly
               />
             </div>
@@ -124,7 +124,7 @@
                 Phone Number
               </label>
 
-              <input type="tel" id="phone" value="+20 123 456 7890" readonly />
+              <input type="tel" id="phone" value="" readonly />
             </div>
 
             <!-- Nationality -->
@@ -134,7 +134,7 @@
                 Nationality
               </label>
 
-              <input type="text" id="nationality" value="Egypt" readonly />
+              <input type="text" id="nationality" value="" readonly />
             </div>
 
             <!-- Save -->
@@ -152,69 +152,18 @@
               My Flight Bookings
             </h2>
 
-            <span class="badge"> Active Ticket </span>
+            <span class="badge"> Booking History </span>
           </div>
 
-          <!-- Static ticket will be removed by JS
-                 when real bookings are loaded -->
-
-          <div class="flight-ticket">
-            <div class="ticket-header">
-              <span class="airline"> Flyra Express • FL-902 </span>
-
-              <span class="status confirmed"> Confirmed </span>
-            </div>
-
-            <div class="flight-route">
-              <div class="city">
-                <h3>CAI</h3>
-
-                <p>Cairo</p>
-              </div>
-
-              <div class="flight-icon">
-                <i class="fa-solid fa-plane"></i>
-
-                <div class="line"></div>
-              </div>
-
-              <div class="city">
-                <h3>DXB</h3>
-
-                <p>Dubai</p>
-              </div>
-            </div>
-
-            <div class="ticket-details">
-              <div class="detail-item">
-                <span>Date</span>
-
-                <strong> 25 Aug, 2026 </strong>
-              </div>
-
-              <div class="detail-item">
-                <span>Time</span>
-
-                <strong> 10:30 AM </strong>
-              </div>
-
-              <div class="detail-item">
-                <span>Seat</span>
-
-                <strong> 14B (Economy) </strong>
-              </div>
-
-              <div class="detail-item">
-                <span>Gate</span>
-
-                <strong> G04 </strong>
-              </div>
-            </div>
-
-            <div class="ticket-actions">
-              <button class="btn-cancel">Cancel Flight</button>
+          <div class="payment-total-card" id="payment-total-card">
+            <div class="payment-total-icon"><i class="fa-solid fa-wallet"></i></div>
+            <div>
+              <span class="payment-total-label">Total Successfully Paid</span>
+              <div class="payment-total-values" id="payment-total-values">Calculating...</div>
+              <small>Only completed demo payments are included. Failed and pending payments are excluded.</small>
             </div>
           </div>
+          <p class="no-bookings">Loading your bookings...</p>
         </section>
       </div>
     </main>

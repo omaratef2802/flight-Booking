@@ -6,7 +6,7 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 - Start Apache and MySQL in XAMPP.
 - Database: `flight_booking`.
 - If the 16 tables already exist, do not import the schema again.
-- Configure MySQL credentials in `config/db.php` if needed.
+- The local XAMPP default is MySQL port `3309`; change `DB_PORT` if your setup differs.
 - Open `http://localhost/flight-Booking/flight-booking-api/health`; expected response: `{"status":"ok","database":"connected"}`.
 
 ## Endpoints
@@ -21,11 +21,14 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 | GET | `/bookings`, `/payments` | Bearer token |
 | POST | `/bookings` | Bearer token |
 | DELETE | `/bookings/{id}` | Bearer token |
+| POST | `/payments/confirm` | Bearer token |
 
 ## Security and payment notes
 - Passwords are stored with PHP `password_hash()`.
-- Booking and payment rows are created transactionally; payment status remains `pending`.
-- No real payment gateway is connected. Card/bank/wallet fields are currently UI-only and must not be treated as a payment integration.
+- Booking and payment rows are created transactionally. The demo checkout changes a pending payment to `paid` and the booking to `confirmed` only after the authenticated confirmation request.
+- No real payment gateway is connected. Card, bank, and wallet are simulated payment choices only; no card/bank details are collected and no real money is charged.
+- The checkout includes selectable success and declined test outcomes. A declined attempt is stored as `failed` while the booking remains `pending`; the user can retry and complete the same booking without creating a duplicate.
+- Successful demo payments store a `DEMO-SUCCESS-...` transaction reference. Declined attempts store a `DEMO-FAILURE-...` reference. These references are test identifiers, not bank transaction IDs.
 - Password reset is disabled until a trusted email verification provider is configured.
 - Use HTTPS and a long random `APP_SECRET` before deployment.
 
@@ -33,4 +36,4 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 If you retained the original JSON file locally, run:
 `php database/seed.php /absolute/path/to/data.json`
 
-The CLI-only importer imports airlines, airports, destinations, payment methods, flights, offers and offer relations. It does not import users or bookings. Run `database/migrations/001_airline_code_non_unique.sql` first because the old dataset repeats airline codes. The application never reads the JSON file during normal operation.
+The CLI-only importer imports airlines, airports, destinations, payment methods, flights, offers and offer relations. It does not import users or bookings. Run `database/migrations/001_airline_code_non_unique.sql` first because the old dataset repeats airline codes. Run `database/migrations/002_egyptian_destinations.sql` to add Cairo and Sharm El Sheikh to the Africa destination group if they are missing. The application never reads the JSON file during normal operation.

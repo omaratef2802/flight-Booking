@@ -8,7 +8,7 @@ function db(): mysqli {
         getenv('DB_USER') ?: 'root',
         getenv('DB_PASSWORD') ?: '',
         getenv('DB_NAME') ?: 'flight_booking',
-        (int)(getenv('DB_PORT') ?: 3306)
+        (int)(getenv('DB_PORT') ?: 3309)
     );
     $conn->set_charset('utf8mb4');
     return $conn;
