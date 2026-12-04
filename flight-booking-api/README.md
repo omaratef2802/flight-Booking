@@ -27,6 +27,8 @@ The API lives inside the project at `flight-booking-api/`. The frontend resolves
 - Passwords are stored with PHP `password_hash()`.
 - Booking and payment rows are created transactionally. The demo checkout changes a pending payment to `paid` and the booking to `confirmed` only after the authenticated confirmation request.
 - No real payment gateway is connected. Card, bank, and wallet are simulated payment choices only; no card/bank details are collected and no real money is charged.
+- The checkout includes selectable success and declined test outcomes. A declined attempt is stored as `failed` while the booking remains `pending`; the user can retry and complete the same booking without creating a duplicate.
+- Successful demo payments store a `DEMO-SUCCESS-...` transaction reference. Declined attempts store a `DEMO-FAILURE-...` reference. These references are test identifiers, not bank transaction IDs.
 - Password reset is disabled until a trusted email verification provider is configured.
 - Use HTTPS and a long random `APP_SECRET` before deployment.
 
