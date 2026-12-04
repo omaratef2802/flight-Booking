@@ -15,7 +15,8 @@ const flightId = new URLSearchParams(location.search).get("id");
 
 let currentFlight = null;
 let selectedPaymentMethod = "";
-let pendingBookingId = Number(sessionStorage.getItem("pendingFlightBookingId")) || 0;
+const pendingBookingKey = `pendingFlightBookingId:${flightId}`;
+let pendingBookingId = Number(sessionStorage.getItem(pendingBookingKey)) || 0;
 let isProcessing = false;
 
 const currencyFormat = (amount, currency) =>
@@ -166,7 +167,7 @@ async function processPayment() {
         passenger
       });
       pendingBookingId = Number(booking.bookingId);
-      sessionStorage.setItem("pendingFlightBookingId", String(pendingBookingId));
+      sessionStorage.setItem(pendingBookingKey, String(pendingBookingId));
     }
 
     showMessage("Booking created. Completing the demo payment...", "info");
