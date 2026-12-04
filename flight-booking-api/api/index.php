@@ -244,16 +244,42 @@ try {
             }
             if ($payment['payment_status'] === 'paid' && $payment['status'] === 'confirmed') {
                 $conn->commit();
-                jsonResponse(['message'=>'Demo payment was already confirmed','bookingId'=>$bookingId,
+                jsonResponse(['success'=>true,'message'=>'Demo payment was already confirmed','bookingId'=>$bookingId,
                     'bookingStatus'=>'confirmed','paymentStatus'=>'paid','transactionReference'=>$payment['transaction_reference'] ?? null,'demo'=>true]);
+            }
+
+            $method = strtolower(cleanString($data['paymentMethod'] ?? ''));
+            $methodNames = ['card'=>'Card','bank'=>'Bank','wallet'=>'Wallet'];
+            if (!isset($methodNames[$method])) {
+                $conn->rollback();
+                jsonResponse(['message'=>'Choose a valid demo payment method'],422);
+            }
+            $outcome = strtolower(cleanString($data['outcome'] ?? 'success'));
+            if (!in_array($outcome,['success','failure'],true)) {
+                $conn->rollback();
+                jsonResponse(['message'=>'Choose a valid demo payment outcome'],422);
+            }
+
+            $paymentId = (int)$payment['payment_id'];
+            $transactionReference = 'DEMO-' . strtoupper($outcome) . '-' . $bookingId . '-' . strtoupper(bin2hex(random_bytes(4)));
+            $provider = $methodNames[$method];
+            $updateMethod = $conn->prepare('UPDATE bookings SET payment_method_name=? WHERE id=? AND user_id=?');
+            $updateMethod->bind_param('sii',$provider,$bookingId,$uid);
+            $updateMethod->execute();
+            if ($outcome === 'failure') {
+                $failed = 'failed';
+                $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NULL,provider=?,transaction_reference=? WHERE id=?');
+                $updatePayment->bind_param('sssi',$failed,$provider,$transactionReference,$paymentId);
+                $updatePayment->execute();
+                $conn->commit();
+                jsonResponse(['success'=>false,'message'=>'Demo payment declined. Booking remains pending.','bookingId'=>$bookingId,
+                    'bookingStatus'=>'pending','paymentStatus'=>'failed','transactionReference'=>$transactionReference,'demo'=>true]);
             }
 
             $paid = 'paid';
             $confirmed = 'confirmed';
-            $paymentId = (int)$payment['payment_id'];
-            $transactionReference = 'DEMO-' . $bookingId . '-' . strtoupper(bin2hex(random_bytes(4)));
-            $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NOW(),transaction_reference=? WHERE id=?');
-            $updatePayment->bind_param('ssi',$paid,$transactionReference,$paymentId);
+            $updatePayment = $conn->prepare('UPDATE payments SET payment_status=?,paid_at=NOW(),provider=?,transaction_reference=? WHERE id=?');
+            $updatePayment->bind_param('sssi',$paid,$provider,$transactionReference,$paymentId);
             $updatePayment->execute();
 
             $oldStatus = $payment['status'];
@@ -267,8 +293,8 @@ try {
                 $history->execute();
             }
             $conn->commit();
-            jsonResponse(['message'=>'Demo payment completed successfully','bookingId'=>$bookingId,
-                'bookingStatus'=>'confirmed','paymentStatus'=>'paid','demo'=>true]);
+            jsonResponse(['success'=>true,'message'=>'Demo payment completed successfully','bookingId'=>$bookingId,
+                'bookingStatus'=>'confirmed','paymentStatus'=>'paid','transactionReference'=>$transactionReference,'demo'=>true]);
         } catch (Throwable $e) {
             $conn->rollback();
             throw $e;
