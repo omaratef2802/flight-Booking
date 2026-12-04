@@ -24,7 +24,7 @@ const currencyFormat = (amount, currency) =>
 
 function showMessage(message, type = "info") {
   if (!alertBox) return;
-  alertBox.className = \`payment-alert \${type}\`;
+  alertBox.className = `payment-alert ${type}`;
   alertBox.textContent = message;
 }
 
@@ -55,18 +55,18 @@ function renderFlight(flight) {
   const taxes = flight.fare?.taxes ?? 0;
   const total = flight.fare?.total ?? flight.price;
 
-  summaryDetails.innerHTML = \`
-    <div class="summary-item"><span class="label">Airline & Flight</span><span class="value">\${escapeHTML(airline.name || "Airline")} · \${escapeHTML(flight.flightNumber || "")}</span></div>
-    <div class="summary-item"><span class="label">Route</span><span class="value">\${escapeHTML(flight.from.city)} (\${escapeHTML(flight.from.code)}) → \${escapeHTML(flight.to.city)} (\${escapeHTML(flight.to.code)})</span></div>
-    <div class="summary-item"><span class="label">Departure</span><span class="value">\${escapeHTML(flight.departureDate)} · \${escapeHTML(flight.departureTime)}</span></div>
-    <div class="summary-item"><span class="label">Duration</span><span class="value">\${escapeHTML(flight.duration || "Not specified")}</span></div>\`;
+  summaryDetails.innerHTML = `
+    <div class="summary-item"><span class="label">Airline & Flight</span><span class="value">${escapeHTML(airline.name || "Airline")} · ${escapeHTML(flight.flightNumber || "")}</span></div>
+    <div class="summary-item"><span class="label">Route</span><span class="value">${escapeHTML(flight.from.city)} (${escapeHTML(flight.from.code)}) → ${escapeHTML(flight.to.city)} (${escapeHTML(flight.to.code)})</span></div>
+    <div class="summary-item"><span class="label">Departure</span><span class="value">${escapeHTML(flight.departureDate)} · ${escapeHTML(flight.departureTime)}</span></div>
+    <div class="summary-item"><span class="label">Duration</span><span class="value">${escapeHTML(flight.duration || "Not specified")}</span></div>`;
 
-  pricingDetails.innerHTML = \`
-    <div class="price-row"><span>Flight fare</span><span>\${currencyFormat(baseFare, currency)}</span></div>
-    <div class="price-row"><span>Taxes & fees</span><span>\${currencyFormat(taxes, currency)}</span></div>
-    <div class="price-row total"><span>Total to pay</span><strong>\${currencyFormat(total, currency)}</strong></div>\`;
+  pricingDetails.innerHTML = `
+    <div class="price-row"><span>Flight fare</span><span>${currencyFormat(baseFare, currency)}</span></div>
+    <div class="price-row"><span>Taxes & fees</span><span>${currencyFormat(taxes, currency)}</span></div>
+    <div class="price-row total"><span>Total to pay</span><strong>${currencyFormat(total, currency)}</strong></div>`;
 
-  confirmBtn.innerHTML = \`<i class="fa-solid fa-lock"></i> Confirm & Pay \${currencyFormat(total, currency)}\`;
+  confirmBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Confirm & Pay ${currencyFormat(total, currency)}`;
 }
 
 function validatePassenger() {
@@ -104,7 +104,7 @@ paymentInputs.forEach(input => {
       option.closest(".card-one, .card-two, .card-three")?.classList.toggle("selected", option.checked);
     });
     confirmBtn.disabled = !currentFlight || isProcessing;
-    showMessage(\`\${input.labels?.[0]?.textContent.trim() || selectedPaymentMethod} selected. This checkout will simulate the payment; no real charge will be made.\`, "info");
+    showMessage(`${input.labels?.[0]?.textContent.trim() || selectedPaymentMethod} selected. This checkout will simulate the payment; no real charge will be made.`, "info");
   });
 });
 
@@ -117,7 +117,7 @@ passengerForm?.addEventListener("input", event => {
 
 async function initPaymentPage() {
   if (!localStorage.getItem("flightBookingToken")) {
-    location.href = \`login.html?returnUrl=\${encodeURIComponent(location.href)}\`;
+    location.href = `login.html?returnUrl=${encodeURIComponent(location.href)}`;
     return;
   }
 
@@ -184,7 +184,8 @@ async function processPayment() {
     }));
 
     showMessage("Demo payment successful! Opening your booking confirmation...", "success");
-    location.href = \`success.html?id=\${encodeURIComponent(flightId)}&bookingId=\${encodeURIComponent(booking.bookingId)}\`;
+    sessionStorage.removeItem(pendingBookingKey);
+    location.href = `success.html?id=${encodeURIComponent(flightId)}&bookingId=${encodeURIComponent(pendingBookingId)}`;
   } catch (error) {
     showMessage(error.message || "We could not complete the booking. Please try again.", "error");
     confirmBtn.disabled = false;
