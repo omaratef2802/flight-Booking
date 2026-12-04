@@ -524,3 +524,21 @@ header {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Payment total summary */
+.payment-total-card {
+  display: flex; align-items: center; gap: 16px; padding: 20px;
+  margin: 18px 0 22px; border-radius: 14px;
+  border: 1px solid var(--border-color, #dce9e6);
+  background: var(--soft-green, #eff8f6);
+}
+.payment-total-icon {
+  width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--success-light, #c8e6e2);
+  color: var(--success-green, #086b5d); font-size: 20px;
+}
+.payment-total-label { display: block; color: var(--Frame4, #4a5565); font-size: 13px; font-weight: 600; }
+.payment-total-values { display: flex; flex-wrap: wrap; gap: 12px; margin: 5px 0; color: var(--Frame16, #0e2a26); font-size: 24px; font-weight: 700; }
+.payment-total-card small { color: var(--Frame4, #4a5565); font-size: 11px; line-height: 1.5; }
+body.dark-mode .payment-total-card { background: #103a34; border-color: #28514a; }
