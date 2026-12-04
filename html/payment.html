@@ -15,13 +15,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
-    />
-    <link
+<link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
@@ -146,15 +140,23 @@
                   </label>
                 </div>
               </div>
-              <div class="payment-fields"><p class="text-secondary small mt-3">Choose your preferred payment method. This demo does not process real payments or request card details, bank credentials, or wallet PINs.</p></div>
+              <div class="payment-fields">
+                <div class="demo-payment-note">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <div><strong>Secure demo checkout</strong>
+                    <p>Choose a payment method to simulate a successful transaction. No real money will be charged and no bank or card details are collected.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="order-summary">
             <h3>Order Summary</h3>
             <div class="summary-details"></div>
             <div class="pricing-details"></div>
-            <button class="confirm-btn">Confirm Booking</button>
-            <p class="terms">By booking, you agree to our Terms & Conditions</p>
+            <div class="payment-alert" role="status" aria-live="polite"></div>
+            <button class="confirm-btn" type="button" disabled><i class="fa-solid fa-lock"></i> Confirm & Pay</button>
+            <p class="terms">Demo transaction only. No real payment is processed.</p>
           </div>
         </div>
       </div>
