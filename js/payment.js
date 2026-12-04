@@ -15,6 +15,7 @@ const flightId = new URLSearchParams(location.search).get("id");
 
 let currentFlight = null;
 let selectedPaymentMethod = "";
+let pendingBookingId = Number(sessionStorage.getItem("pendingFlightBookingId")) || 0;
 let isProcessing = false;
 
 const currencyFormat = (amount, currency) =>
@@ -157,18 +158,22 @@ async function processPayment() {
       phone: document.getElementById("phone").value.trim(),
       nationality: document.getElementById("nationality").value.trim()
     };
-    const booking = await createBooking({
-      flightId: Number(flightId),
-      seat: "",
-      paymentMethod: selectedPaymentMethod,
-      passenger
-    });
+    if (!pendingBookingId) {
+      const booking = await createBooking({
+        flightId: Number(flightId),
+        seat: "",
+        paymentMethod: selectedPaymentMethod,
+        passenger
+      });
+      pendingBookingId = Number(booking.bookingId);
+      sessionStorage.setItem("pendingFlightBookingId", String(pendingBookingId));
+    }
 
     showMessage("Booking created. Completing the demo payment...", "info");
-    const payment = await confirmDemoPayment(booking.bookingId);
+    const payment = await confirmDemoPayment(pendingBookingId);
 
     localStorage.setItem("userbooking", JSON.stringify({
-      bookingId: payment.bookingId || booking.bookingId,
+      bookingId: payment.bookingId || pendingBookingId,
       flightId: Number(flightId),
       passenger,
       paymentMethod: selectedPaymentMethod,
