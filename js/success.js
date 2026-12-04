@@ -32,20 +32,20 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
       ? "Your demo payment was successful. No real money was charged."
       : "Your booking is saved, but payment is not completed.";
 
-    nameAirline.innerHTML = \`<img src="\${escapeHTML(airline.logo || "")}" alt="" width="50"><p>\${escapeHTML(airline.name || "Airline")}</p><small>Booking #\${escapeHTML(booking.id)}</small>\`;
-    place.innerHTML = \`<span>\${escapeHTML(flight.from.code)}</span>
+    nameAirline.innerHTML = `<img src="${escapeHTML(airline.logo || "")}" alt="" width="50"><p>${escapeHTML(airline.name || "Airline")}</p><small>Booking #${escapeHTML(booking.id)}</small>`;
+    place.innerHTML = `<span>${escapeHTML(flight.from.code)}</span>
       <div class="flight-duration"><div class="flight-line"><span class="dot"></span><span class="line"></span><span class="plane">✈</span><span class="line"></span><span class="dot"></span></div>
-      <div class="duration">\${escapeHTML(flight.duration || "")}</div><div class="stops">\${escapeHTML(flight.stopLabel || "")}</div></div><span>\${escapeHTML(flight.to.code)}</span>\`;
-    dateAndTime.innerHTML = \`<div class="date"><p>Date:</p><span>\${escapeHTML(flight.departureDate)}</span></div>
-      <div class="time"><p>Time:</p><span>\${escapeHTML(flight.departureTime)}</span></div>\`;
-    gateAndSeat.innerHTML = \`<div class="gate"><p>Gate:</p><span>\${escapeHTML(flight.gate || "-")}</span></div>
-      <div class="flightno"><p>Flight No:</p><span>\${escapeHTML(flight.flightNumber)}</span></div>
-      <div class="seat"><p>Seat:</p><span>\${escapeHTML(booking.seat || "Not assigned")}</span></div>
-      <div class="duration"><p>Payment:</p><span>\${isPaid ? "Demo paid" : "Pending"}</span></div>\`;
-    personalInfo.innerHTML = \`<div class="one"><div class="name"><p>Passenger:</p><span>\${escapeHTML(passenger.firstName)} \${escapeHTML(passenger.lastName)}</span></div>
-      <div class="phone"><p>Phone:</p><span>\${escapeHTML(passenger.phone)}</span></div></div>
-      <div class="two"><div class="email"><p>Email:</p><span>\${escapeHTML(passenger.email)}</span></div>
-      <div class="nationali"><p>Nationality:</p><span>\${escapeHTML(passenger.nationality)}</span></div></div>\`;
+      <div class="duration">${escapeHTML(flight.duration || "")}</div><div class="stops">${escapeHTML(flight.stopLabel || "")}</div></div><span>${escapeHTML(flight.to.code)}</span>`;
+    dateAndTime.innerHTML = `<div class="date"><p>Date:</p><span>${escapeHTML(flight.departureDate)}</span></div>
+      <div class="time"><p>Time:</p><span>${escapeHTML(flight.departureTime)}</span></div>`;
+    gateAndSeat.innerHTML = `<div class="gate"><p>Gate:</p><span>${escapeHTML(flight.gate || "-")}</span></div>
+      <div class="flightno"><p>Flight No:</p><span>${escapeHTML(flight.flightNumber)}</span></div>
+      <div class="seat"><p>Seat:</p><span>${escapeHTML(booking.seat || "Not assigned")}</span></div>
+      <div class="duration"><p>Payment:</p><span>${isPaid ? "Demo paid" : "Pending"}</span></div>`;
+    personalInfo.innerHTML = `<div class="one"><div class="name"><p>Passenger:</p><span>${escapeHTML(passenger.firstName)} ${escapeHTML(passenger.lastName)}</span></div>
+      <div class="phone"><p>Phone:</p><span>${escapeHTML(passenger.phone)}</span></div></div>
+      <div class="two"><div class="email"><p>Email:</p><span>${escapeHTML(passenger.email)}</span></div>
+      <div class="nationali"><p>Nationality:</p><span>${escapeHTML(passenger.nationality)}</span></div></div>`;
   } catch (error) {
     confirmationTitle.textContent = "Booking details unavailable";
     confirmationText.textContent = error.message;
