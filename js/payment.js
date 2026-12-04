@@ -10,6 +10,7 @@ const pricingDetails = document.querySelector(".pricing-details");
 const paymentInputs = [...document.querySelectorAll('input[name="payment"]')];
 const confirmBtn = document.querySelector(".confirm-btn");
 const alertBox = document.querySelector(".payment-alert");
+const demoOutcome = document.querySelector("#demo-outcome");
 const passengerForm = document.querySelector(".form");
 const flightId = new URLSearchParams(location.search).get("id");
 
@@ -170,8 +171,14 @@ async function processPayment() {
       sessionStorage.setItem(pendingBookingKey, String(pendingBookingId));
     }
 
-    showMessage("Booking created. Completing the demo payment...", "info");
-    const payment = await confirmDemoPayment(pendingBookingId);
+    showMessage("Booking created. Running the demo payment...", "info");
+    const payment = await confirmDemoPayment(pendingBookingId, selectedPaymentMethod, demoOutcome?.value || "success");
+    if (payment.success === false || payment.paymentStatus === "failed") {
+      showMessage(`Demo payment declined (${payment.transactionReference || "test transaction"}). Your booking is still pending. Choose successful payment and try again.`, "error");
+      confirmBtn.disabled = false;
+      confirmBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Retry Demo Payment';
+      return;
+    }
 
     localStorage.setItem("userbooking", JSON.stringify({
       bookingId: payment.bookingId || pendingBookingId,
@@ -180,7 +187,8 @@ async function processPayment() {
       paymentMethod: selectedPaymentMethod,
       status: payment.bookingStatus || "confirmed",
       paymentStatus: payment.paymentStatus || "paid",
-      demo: true
+      demo: true,
+      transactionReference: payment.transactionReference || ""
     }));
 
     showMessage("Demo payment successful! Opening your booking confirmation...", "success");
