@@ -56,7 +56,7 @@ function mapFlight(row) {
 function mapBooking(row) {
   return { ...row, id: Number(row.id), userId: Number(row.user_id), flightId: Number(row.flight_id),
     seat: row.seat || "", paymentMethod: row.payment_method_name || "", bookingDate: row.booking_date,
-    paymentStatus: row.payment_status || "pending",
+    paymentStatus: row.payment_status || "pending", transactionReference: row.transaction_reference || "",
     passenger: row.passenger || { firstName: "", lastName: "", email: "", phone: "", nationality: "" } };
 }
 
