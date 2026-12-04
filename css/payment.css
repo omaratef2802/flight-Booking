@@ -633,3 +633,35 @@ body.dark-mode .payment-alert.success { background:#143324; color:#b9f0c9; borde
   .order-summary { width:100%; }
   .cards { gap:10px; }
 }
+
+
+.demo-outcome-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+.demo-outcome-control label {
+  color: var(--Frame16);
+  font-weight: 600;
+}
+.demo-outcome-control select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  color: var(--Frame16);
+  background: var(--input-bg);
+}
+.demo-outcome-control small {
+  color: var(--Frame14);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cards label:hover {
+  border-color: var(--Frame6);
+  transform: translateY(-1px);
+}
+.cards label {
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
